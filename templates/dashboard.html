@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Panel · Kaplumbik{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">TOPLULUK MERKEZİ</p><h1>Genel bakış</h1><p class="muted">TikTok grubunun küçük kontrol odası.</p></div><span class="date-pill">{{ today }}</span></div>
+<section class="stats">
+  <article class="stat"><span>Toplam üye</span><strong>{{ total }}</strong><small>kayıtlı topluluk üyesi</small></article>
+  <article class="stat"><span>Bugünkü katılım</span><strong>{{ today_count }}</strong><small>bugün serisi işaretlenen</small></article>
+  <article class="stat"><span>Yaklaşan etkinlik</span><strong>{{ events|length }}</strong><small>takvimde görünen</small></article>
+</section>
+<div class="columns">
+<section class="panel">
+  <div class="section-title"><div><p class="eyebrow">TOPLULUK</p><h2>Üyeler</h2></div><span class="count">{{ total }} kişi</span></div>
+  <form method="post" action="{{ url_for('add_member') }}" class="add-form">
+    <input name="display_name" placeholder="Görünen ad" required>
+    <input name="username" placeholder="TikTok @kullanıcıadı" required>
+    <button class="primary">Üye ekle</button>
+  </form>
+  {% if members %}
+  <div class="member-list">
+    {% for item in members %}
+    <div class="member">
+      <div class="avatar">{{ item.member.display_name[:1]|upper }}</div>
+      <div class="member-info"><strong>{{ item.member.display_name }}</strong><small>@{{ item.member.username }} · 🔥 {{ item.streak }} gün</small></div>
+      <form method="post" action="{{ url_for('checkin', member_id=item.member.id) }}"><button class="check-btn">+ Seri</button></form>
+      <form method="post" action="{{ url_for('delete_member', member_id=item.member.id) }}" onsubmit="return confirm('Bu üyeyi ve katılım geçmişini silmek istiyor musun?')"><button class="icon-btn" aria-label="Üyeyi sil">×</button></form>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}<div class="empty">Henüz üye eklenmedi. İlk üyeyi yukarıdan ekleyebilirsin.</div>{% endif %}
+</section>
+<aside class="panel side-panel">
+  <div class="section-title"><div><p class="eyebrow">TAKVİM</p><h2>Yaklaşanlar</h2></div><a class="text-link" href="{{ url_for('events') }}">Tümü →</a></div>
+  {% for event in events %}
+  <div class="event-mini"><span class="event-date">{{ event.event_date }}</span><strong>{{ event.title }}</strong>{% if event.description %}<small>{{ event.description }}</small>{% endif %}</div>
+  {% else %}<div class="empty compact">Henüz etkinlik yok.</div>{% endfor %}
+  <a class="secondary full-link" href="{{ url_for('events') }}">Etkinlik oluştur</a>
+  <div class="tip"><span>✦</span><p>Seri kaydı şu an yönetici tarafından elle yapılır. TikTok grup mesajları otomatik okunmaz.</p></div>
+</aside>
+</div>
+{% endblock %}
