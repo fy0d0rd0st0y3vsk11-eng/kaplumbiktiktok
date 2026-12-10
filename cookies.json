@@ -1,0 +1,51 @@
+[
+  {
+    "name": "sessionid",
+    "value": "3b123d2374f64c02ea47b41021626d9b",
+    "domain": ".tiktok.com",
+    "path": "/",
+    "secure": true
+  },
+  {
+    "name": "sessionid_ss",
+    "value": "3b123d2374f64c02ea47b41021626d9b",
+    "domain": ".tiktok.com",
+    "path": "/",
+    "secure": true
+  },
+  {
+    "name": "sid_tt",
+    "value": "3b123d2374f64c02ea47b41021626d9b",
+    "domain": ".tiktok.com",
+    "path": "/",
+    "secure": true
+  },
+  {
+    "name": "tt_csrf_token",
+    "value": "XJJriLob--5aVJOLDuFpYpYUioiimogcaLGk",
+    "domain": ".tiktok.com",
+    "path": "/",
+    "secure": true
+  },
+  {
+    "name": "uid_tt",
+    "value": "a69bc006a3e90fbaddc77166257dde0207e9b73a710bb8c72e93a6efe743621e",
+    "domain": ".tiktok.com",
+    "path": "/",
+    "secure": true
+  },
+  {
+    "name": "ttwid",
+    "value": "1%7Cbvh0_TsO-MBrdOdZlFr_dGajJfKMcYxKuSIZq5LpBn0%7C1796936722%7C57d424b7009af4e27ed3431ac0ae6d819d2044ba7dbeb2122fb32a86f88dff68",
+    "domain": ".tiktok.com",
+    "path": "/",
+    "secure": true
+  },
+  {
+    "name": "s_v_web_id",
+    "value": "verify_mxi0otkc_KVqlYRjm_vL8D_4nR6_8jOv_lYFAPfTSZCKl",
+    "domain": ".tiktok.com",
+    "path": "/",
+    "secure": true
+  }
+]
