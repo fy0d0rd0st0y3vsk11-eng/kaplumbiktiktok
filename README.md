@@ -66,3 +66,16 @@ Panel: http://127.0.0.1:5000
 - SQLite
 - HTML / CSS
 - Gunicorn
+
+
+## Kişiye özel cevap motoru
+
+Kişi eşleştirmeleri `config/personality_replies.json` dosyasında tutulur. Platformdan bağımsız cevap motoru `bot/reply_engine.py` içindedir. Bir mesajda botun `@kullanıcıadı` etiketi ve tanınan kişi adı/rumuzu varsa cevap metnini döndürür.
+
+Testleri çalıştırmak için:
+
+```bash
+python -m unittest discover -s tests
+```
+
+Bu yalnızca mesajı işleyen kural motorudur. TikTok grup sohbetinden mesaj alma veya TikTok'a cevap gönderme bağlantısı değildir. Hesap açıldıktan sonra da grup sohbeti için TikTok'un izin verdiği resmî bir entegrasyonun mevcut olup olmadığı ayrıca doğrulanmalıdır.
