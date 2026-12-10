@@ -5,6 +5,25 @@ import time
 import os
 from datetime import datetime
 from playwright.async_api import async_playwright
+from flask import Flask
+from threading import Thread
+
+# --- RENDER İÇİN PORT AYARI ---
+app = Flask('')
+
+@app.route('/')
+def home():
+    return "Bot aktif ve calisiyor!"
+
+def run():
+    # Render'in atadigi portu kullanir, yoksa 8080
+    port = int(os.environ.get("PORT", 8080))
+    app.run(host='0.0.0.0', port=port)
+
+def keep_alive():
+    t = Thread(target=run)
+    t.start()
+# ------------------------------
 
 def load_config():
     with open("config.json", "r", encoding="utf-8") as f:
@@ -18,10 +37,8 @@ async def send_tt_message():
     print(f"[{datetime.now().strftime('%H:%M')}] Bot uyandı. Hedef: {group_name}")
 
     async with async_playwright() as p:
-        # Bulutta tarayıcıyı headless (gizli) başlatıyoruz
         browser = await p.chromium.launch(headless=True)
         
-        # Eğer cookies.json varsa onunla aç, yoksa boş aç
         if os.path.exists("cookies.json"):
             context = await browser.new_context(storage_state="cookies.json", viewport={"width": 1280, "height": 800})
         else:
@@ -31,9 +48,8 @@ async def send_tt_message():
         await page.goto("https://www.tiktok.com/messages", wait_until="domcontentloaded")
         await page.wait_for_timeout(3000)
 
-        # Giriş yapılmamışsa hata ver ve dur (Bulutta elle giriş yapamayız)
         if "login" in page.url or await page.locator('text="Log in"').count() > 0:
-            print("❌ HATA: Çerezler geçersiz veya süresi dolmuş. Lütfen bilgisayarında giriş yapıp cookies.json'u yenile.")
+            print("❌ HATA: Çerezler geçersiz. cookies.json'u yenile.")
             await browser.close()
             return
 
@@ -89,4 +105,8 @@ def schedule_bot():
         time.sleep(10)
 
 if __name__ == "__main__":
+    # Render'in uykuya dalmasini engellemek icin web sunucusunu baslat
+    keep_alive() 
+    
+    # Botun zamanlayicisini baslat (Bu kod hep acik kalir)
     schedule_bot() 
