@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Etkinlikler · Kaplumbik{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">TOPLULUK TAKVİMİ</p><h1>Etkinlikler</h1><p class="muted">Oyun geceleri ve grup buluşmalarını planla.</p></div></div>
+<div class="columns event-columns">
+<section class="panel">
+  <div class="section-title"><div><p class="eyebrow">YENİ PLAN</p><h2>Etkinlik oluştur</h2></div></div>
+  <form method="post" class="stack">
+    <label>Etkinlik adı<input name="title" placeholder="Örn. Among Us gecesi" required></label>
+    <label>Tarih<input type="date" name="event_date" required></label>
+    <label>Açıklama<textarea name="description" rows="3" placeholder="Saat, oyun veya küçük notlar..."></textarea></label>
+    <button class="primary">Etkinliği kaydet</button>
+  </form>
+</section>
+<section class="panel">
+  <div class="section-title"><div><p class="eyebrow">PROGRAM</p><h2>Tüm etkinlikler</h2></div></div>
+  {% for event in events %}
+  <div class="event-row"><div><span class="event-date">{{ event.event_date }}</span><strong>{{ event.title }}</strong>{% if event.description %}<small>{{ event.description }}</small>{% endif %}</div><form method="post" action="{{ url_for('delete_event', event_id=event.id) }}"><button class="icon-btn">×</button></form></div>
+  {% else %}<div class="empty">Takvim şimdilik boş.</div>{% endfor %}
+</section>
+</div>
+{% endblock %}
