@@ -1,0 +1,6 @@
+services:
+  - type: worker
+    name: tiktok-bot
+    env: docker
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
