@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Kaplumbik TikTok{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">🐢</span><span>kaplumbik<span class="brand-light">tiktok</span></span></a>
+      {% if session.get('admin') %}
+      <nav><a href="{{ url_for('dashboard') }}">Panel</a><a href="{{ url_for('events') }}">Etkinlikler</a><a href="{{ url_for('commands') }}">Komutlar</a>
+      <form method="post" action="{{ url_for('logout') }}"><button class="logout">Çıkış</button></form></nav>
+      {% endif %}
+    </header>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}<div class="notices">{% for category, message in messages %}<div class="notice {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+    {% endwith %}
+    <main>{% block content %}{% endblock %}</main>
+    <footer>küçük adımlar, uzun seriler <span>•</span> kaplumbik</footer>
+  </div>
+</body>
+</html>
