@@ -2,6 +2,7 @@ import asyncio
 import json
 import random
 import time
+import os
 from datetime import datetime
 from playwright.async_api import async_playwright
 
@@ -13,25 +14,28 @@ async def send_tt_message():
     config = load_config()
     group_name = config.get("group_name")
     targets = config.get("targets", [])
-    headless_mode = config.get("headless", False)
-
+    
     print(f"[{datetime.now().strftime('%H:%M')}] Bot uyandı. Hedef: {group_name}")
 
     async with async_playwright() as p:
-        context = await p.chromium.launch_persistent_context(
-            user_data_dir="./user_data",
-            headless=headless_mode,
-            viewport={"width": 1280, "height": 800}
-        )
+        # Bulutta tarayıcıyı headless (gizli) başlatıyoruz
+        browser = await p.chromium.launch(headless=True)
+        
+        # Eğer cookies.json varsa onunla aç, yoksa boş aç
+        if os.path.exists("cookies.json"):
+            context = await browser.new_context(storage_state="cookies.json", viewport={"width": 1280, "height": 800})
+        else:
+            context = await browser.new_context(viewport={"width": 1280, "height": 800})
         
         page = await context.new_page()
         await page.goto("https://www.tiktok.com/messages", wait_until="domcontentloaded")
-        
-        if "login" in page.url:
-            print("⚠️ GİRİŞ YAPILMAMIŞ! Lütfen açılan tarayıcıdan TikTok hesabına giriş yap.")
-            if not headless_mode:
-                input("Girişi tamamlayınca buraya bas: ")
-            await page.goto("https://www.tiktok.com/messages", wait_until="domcontentloaded")
+        await page.wait_for_timeout(3000)
+
+        # Giriş yapılmamışsa hata ver ve dur (Bulutta elle giriş yapamayız)
+        if "login" in page.url or await page.locator('text="Log in"').count() > 0:
+            print("❌ HATA: Çerezler geçersiz veya süresi dolmuş. Lütfen bilgisayarında giriş yapıp cookies.json'u yenile.")
+            await browser.close()
+            return
 
         try:
             print(f"[*] '{group_name}' grubu aranıyor...")
@@ -48,25 +52,18 @@ async def send_tt_message():
             await msg_box.click()
             await page.wait_for_timeout(500)
 
-            # Linç listesini tek tek yazdırıyoruz
             for target in targets:
                 tag = target["tag"]
                 text = target["text"]
                 print(f"[*] Etiketleniyor: {tag} -> {text}")
                 
-                # Etiketi yaz
                 await msg_box.type(tag, delay=random.randint(50, 100))
-                await page.wait_for_timeout(1500) # TikTok öneri listesini açsın
-                
-                # Etiketi onayla (Enter)
+                await page.wait_for_timeout(1500)
                 await page.keyboard.press("Enter")
                 await page.wait_for_timeout(500)
-                
-                # Arkasından lafı sık
                 await msg_box.type(f" {text} ", delay=random.randint(30, 80))
                 await page.wait_for_timeout(500)
 
-            # Hepsini tek mesaj olarak sal
             print("[*] Mesaj gönderiliyor...")
             await page.keyboard.press("Enter")
             print("✅ Linç operasyonu başarıyla tamamlandı!")
@@ -76,12 +73,12 @@ async def send_tt_message():
             print(f"❌ HATA: {e}")
             await page.wait_for_timeout(5000)
 
-        await context.close()
+        await browser.close()
 
 def schedule_bot():
     config = load_config()
     target_time = config.get("send_time", "20:30")
-    print(f"Bot kuruldu. Her gün saat {target_time}'da çalışacak. Kapatmak için CTRL+C.")
+    print(f"Bot kuruldu. Her gün saat {target_time}'da çalışacak.")
     
     while True:
         now = datetime.now().strftime("%H:%M")
@@ -92,6 +89,4 @@ def schedule_bot():
         time.sleep(10)
 
 if __name__ == "__main__":
-    asyncio.run(send_tt_message()) 
-    # İlk test başarılı olursa üstteki satırı silip schedule_bot() satırını aç.
-    # schedule_bot() 
+    schedule_bot() 
