@@ -8,12 +8,12 @@ from playwright.async_api import async_playwright
 from flask import Flask
 from threading import Thread
 
-# --- RENDER İÇİN PORT AYARI ---
+# --- RENDER PORT AYARI ---
 app = Flask('')
 
 @app.route('/')
 def home():
-    return "Bot aktif ve calisiyor!"
+    return "Bot aktif!"
 
 def run():
     port = int(os.environ.get("PORT", 8080))
@@ -22,7 +22,7 @@ def run():
 def keep_alive():
     t = Thread(target=run)
     t.start()
-# ------------------------------
+# -------------------------
 
 def load_config():
     with open("config.json", "r", encoding="utf-8") as f:
@@ -38,19 +38,17 @@ async def send_tt_message():
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=True)
         
+        # Çerezleri yeni formata (dict) uygun şekilde yükle
         if os.path.exists("cookies.json"):
-            context = await browser.new_context(storage_state="cookies.json", viewport={"width": 1280, "height": 800})
+            with open("cookies.json", "r", encoding="utf-8") as f:
+                state = json.load(f)
+            context = await browser.new_context(storage_state=state, viewport={"width": 1280, "height": 800})
         else:
             context = await browser.new_context(viewport={"width": 1280, "height": 800})
         
         page = await context.new_page()
         await page.goto("https://www.tiktok.com/messages", wait_until="domcontentloaded")
         await page.wait_for_timeout(3000)
-
-        if "login" in page.url or await page.locator('text="Log in"').count() > 0:
-            print("❌ HATA: Çerezler geçersiz. cookies.json'u yenile.")
-            await browser.close()
-            return
 
         try:
             print(f"[*] '{group_name}' grubu aranıyor...")
