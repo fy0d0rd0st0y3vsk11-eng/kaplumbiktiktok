@@ -16,7 +16,6 @@ def home():
     return "Bot aktif ve calisiyor!"
 
 def run():
-    # Render'in atadigi portu kullanir, yoksa 8080
     port = int(os.environ.get("PORT", 8080))
     app.run(host='0.0.0.0', port=port)
 
@@ -32,7 +31,7 @@ def load_config():
 async def send_tt_message():
     config = load_config()
     group_name = config.get("group_name")
-    targets = config.get("targets", [])
+    msg_text = config.get("message", "ben ecenin dedesi")
     
     print(f"[{datetime.now().strftime('%H:%M')}] Bot uyandı. Hedef: {group_name}")
 
@@ -68,21 +67,13 @@ async def send_tt_message():
             await msg_box.click()
             await page.wait_for_timeout(500)
 
-            for target in targets:
-                tag = target["tag"]
-                text = target["text"]
-                print(f"[*] Etiketleniyor: {tag} -> {text}")
-                
-                await msg_box.type(tag, delay=random.randint(50, 100))
-                await page.wait_for_timeout(1500)
-                await page.keyboard.press("Enter")
-                await page.wait_for_timeout(500)
-                await msg_box.type(f" {text} ", delay=random.randint(30, 80))
-                await page.wait_for_timeout(500)
+            print(f"[*] Mesaj yazılıyor: {msg_text}")
+            await msg_box.type(msg_text, delay=random.randint(50, 100))
+            await page.wait_for_timeout(1000)
 
             print("[*] Mesaj gönderiliyor...")
             await page.keyboard.press("Enter")
-            print("✅ Linç operasyonu başarıyla tamamlandı!")
+            print("✅ Mesaj başarıyla gönderildi!")
             await page.wait_for_timeout(3000)
 
         except Exception as e:
@@ -93,7 +84,7 @@ async def send_tt_message():
 
 def schedule_bot():
     config = load_config()
-    target_time = config.get("send_time", "20:30")
+    target_time = config.get("send_time", "01:00")
     print(f"Bot kuruldu. Her gün saat {target_time}'da çalışacak.")
     
     while True:
@@ -105,8 +96,5 @@ def schedule_bot():
         time.sleep(10)
 
 if __name__ == "__main__":
-    # Render'in uykuya dalmasini engellemek icin web sunucusunu baslat
     keep_alive() 
-    
-    # Botun zamanlayicisini baslat (Bu kod hep acik kalir)
     schedule_bot() 
