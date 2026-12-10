@@ -1,0 +1,30 @@
+{
+  "aral": {
+    "aliases": ["delil"],
+    "reply": "İsyancı"
+  },
+  "namb": {
+    "aliases": [],
+    "reply": "Çok bilmiş"
+  },
+  "ethem": {
+    "aliases": ["ege"],
+    "reply": "Boş konuşuyor"
+  },
+  "fedya": {
+    "aliases": ["ece"],
+    "reply": "Bunak"
+  },
+  "ruyar": {
+    "aliases": ["ruyar"],
+    "reply": "Ruyiş pro"
+  },
+  "nes": {
+    "aliases": [],
+    "reply": "Nes baba"
+  },
+  "nyxar": {
+    "aliases": ["durmuş"],
+    "reply": "Catboy"
+  }
+}
