@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Giriş · Kaplumbik{% endblock %}
+{% block content %}
+<section class="login-wrap">
+  <div class="login-card">
+    <div class="turtle">🐢</div><p class="eyebrow">YÖNETİCİ ALANI</p>
+    <h1>Tekrar hoş geldin.</h1><p class="muted">Kaplumbik TikTok paneline giriş yap.</p>
+    <form method="post" class="stack">
+      <label>Kullanıcı adı<input name="username" autocomplete="username" required></label>
+      <label>Şifre<input type="password" name="password" autocomplete="current-password" required></label>
+      <button class="primary full">Panele gir <span>→</span></button>
+    </form>
+    <p class="tiny">Bu panel yalnızca yöneticiler içindir.</p>
+  </div>
+</section>
+{% endblock %}
