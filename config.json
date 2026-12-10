@@ -1,12 +1,6 @@
 {
   "group_name": "mahzen 😰",
-  "send_time": "20:30",
-  "headless": false,
-  "targets": [
-    { "tag": "@ruyar1453", "text": "ruyis pro" },
-    { "tag": "@delilkarabulut0", "text": "isyanci" },
-    { "tag": "@nyxar.ws", "text": "mogger" },
-    { "tag": "@nesceste", "text": "korkuyorum sapik" },
-    { "tag": "@rsxoln0kv", "text": "yasli bunak" }
-  ]
+  "send_time": "01:00",
+  "headless": true,
+  "message": "ben ecenin dedesi"
 }
